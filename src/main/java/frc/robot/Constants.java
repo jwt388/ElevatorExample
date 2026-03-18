@@ -39,8 +39,8 @@ public final class Constants {
     // Constants tunable through TunableNumbers
     public static final double ELEVATOR_KP = 15.0;
     public static final double ELEVATOR_KS = 0.1;
-    public static final double ELEVATOR_KG = 1.3;
-    public static final double ELEVATOR_KV_VOLTS_PER_METER_PER_SEC = 6.0;
+    public static final double ELEVATOR_KG = 0.65;
+    public static final double ELEVATOR_KV_VOLTS_PER_METER_PER_SEC = 12.0;
     public static final double ELEVATOR_MAX_VELOCITY_METERS_PER_SEC = 0.5;
     public static final double ELEVATOR_MAX_ACCELERATION_METERS_PER_SEC2 = 2.0;
 

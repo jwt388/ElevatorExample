@@ -34,7 +34,7 @@ public class ElevatorModel implements AutoCloseable {
           elevatorGearbox,
           ElevatorConstants.GEAR_RATIO,
           ElevatorSimConstants.CARRIAGE_MASS,
-          ElevatorConstants.SPOOL_DIAMETER,
+          ElevatorConstants.SPOOL_DIAMETER / 2.0,
           ElevatorConstants.ELEVATOR_MIN_HEIGHT_METERS,
           ElevatorConstants.ELEVATOR_MAX_HEIGHT_METERS,
           true,
