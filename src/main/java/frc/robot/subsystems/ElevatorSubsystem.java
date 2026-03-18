@@ -4,9 +4,9 @@
 
 package frc.robot.subsystems;
 
+import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
@@ -218,7 +218,7 @@ public class ElevatorSubsystem extends SubsystemBase implements AutoCloseable {
     SmartDashboard.putNumber("Elevator Goal", elevatorController.getGoal().position);
     SmartDashboard.putNumber("Elevator Position", getMeasurement());
     SmartDashboard.putNumber("Elevator Velocity", encoder.getVelocity());
-    SmartDashboard.putNumber("Elevator Voltage", voltageCommand);
+    SmartDashboard.putNumber("Elevator Voltage", motor.getAppliedOutput() * motor.getBusVoltage());
     SmartDashboard.putNumber("Elevator Current", motor.getOutputCurrent());
     SmartDashboard.putNumber("Elevator Feedforward", newFeedforward);
     SmartDashboard.putNumber("Elevator PID output", output);
@@ -348,12 +348,7 @@ public class ElevatorSubsystem extends SubsystemBase implements AutoCloseable {
   public double getMeasurement() {
     // Add the offset from the starting point. The elevator must be at this position at startup for
     // the relative encoder to provide a correct position.
-    return encoder.getPosition() + ElevatorConstants.ELEVATOR_OFFSET_RADS;
-  }
-
-  /** Returns the Motor Commanded Voltage. */
-  public double getVoltageCommand() {
-    return voltageCommand;
+    return encoder.getPosition() + ElevatorConstants.ELEVATOR_OFFSET;
   }
 
   /** Returns the motor for simulation. */

@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.util.Units;
+
 public final class Constants {
 
   private Constants() {
@@ -37,17 +39,19 @@ public final class Constants {
     // Constants tunable through TunableNumbers
     public static final double ELEVATOR_KP = 15.0;
     public static final double ELEVATOR_KS = 0.1;
-    public static final double ELEVATOR_KG = 0.65;
-    public static final double ELEVATOR_KV_VOLTS_PER_METER_PER_SEC = 24.55;
+    public static final double ELEVATOR_KG = 1.3;
+    public static final double ELEVATOR_KV_VOLTS_PER_METER_PER_SEC = 6.0;
     public static final double ELEVATOR_MAX_VELOCITY_METERS_PER_SEC = 0.5;
     public static final double ELEVATOR_MAX_ACCELERATION_METERS_PER_SEC2 = 2.0;
 
-    public static final double GEAR_RATIO = 32.0;
-    public static final double ELEVATOR_METERS_PER_ENCODER_ROTATION = 2.0 * Math.PI / GEAR_RATIO;
+    public static final double SPOOL_DIAMETER = Units.inchesToMeters(1.75);
+    public static final double GEAR_RATIO = 15.0;
+    public static final double ELEVATOR_METERS_PER_ENCODER_ROTATION =
+        2.0 * Math.PI * SPOOL_DIAMETER / GEAR_RATIO;
     public static final double RPM_TO_METERS_PER_SEC = ELEVATOR_METERS_PER_ENCODER_ROTATION / 60;
     public static final double ELEVATOR_HIGH_POSITION = 0.8;
     public static final double ELEVATOR_LOW_POSITION = 0.2;
-    public static final double ELEVATOR_OFFSET_RADS = 0.0;
+    public static final double ELEVATOR_OFFSET = 0.0;
 
     // Encoder is reset to measure 0 at the bottom, so minimum height is 0.
     public static final double ELEVATOR_MIN_HEIGHT_METERS = 0.0;

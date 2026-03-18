@@ -5,6 +5,7 @@
 package frc.sim;
 
 import com.revrobotics.sim.SparkMaxSim;
+import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.wpilibj.simulation.ElevatorSim;
 import edu.wpi.first.wpilibj.smartdashboard.Mechanism2d;
@@ -21,6 +22,7 @@ public class ElevatorModel implements AutoCloseable {
   private final ElevatorSubsystem elevatorSubsystem;
   private double simCurrent = 0.0;
   private SparkMaxSim sparkSim;
+  private final SparkMax motor;
 
   // The arm gearbox represents a gearbox containing one motor.
   private final DCMotor elevatorGearbox = DCMotor.getNEO(1);
@@ -30,9 +32,9 @@ public class ElevatorModel implements AutoCloseable {
   private final ElevatorSim elevatorSim =
       new ElevatorSim(
           elevatorGearbox,
-          ElevatorSimConstants.ELEVATOR_REDUCTION,
+          ElevatorConstants.GEAR_RATIO,
           ElevatorSimConstants.CARRIAGE_MASS,
-          ElevatorSimConstants.ELEVATOR_DRUM_RADIUS,
+          ElevatorConstants.SPOOL_DIAMETER,
           ElevatorConstants.ELEVATOR_MIN_HEIGHT_METERS,
           ElevatorConstants.ELEVATOR_MAX_HEIGHT_METERS,
           true,
@@ -50,6 +52,8 @@ public class ElevatorModel implements AutoCloseable {
   public ElevatorModel(ElevatorSubsystem elevatorSubsystemToSimulate) {
 
     elevatorSubsystem = elevatorSubsystemToSimulate;
+    motor = elevatorSubsystem.getMotor();
+
     simulationInit();
 
     // Put Mechanism 2d to SmartDashboard
@@ -61,15 +65,14 @@ public class ElevatorModel implements AutoCloseable {
   public void simulationInit() {
 
     // Setup a simulation of the SparkMax and methods to set values
-    sparkSim = new SparkMaxSim(elevatorSubsystem.getMotor(), elevatorGearbox);
+    sparkSim = new SparkMaxSim(motor, elevatorGearbox);
   }
 
   /** Update the simulation model. */
   public void updateSim() {
     // In this method, we update our simulation of what our arm is doing
     // First, we set our "input" (voltage)
-    elevatorSim.setInput(elevatorSubsystem.getVoltageCommand());
-
+    elevatorSim.setInput(motor.getAppliedOutput() * motor.getBusVoltage());
     // Next, we update it. The standard loop time is 20ms.
     elevatorSim.update(0.020);
 
